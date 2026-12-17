@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-CN" prefix="og: https://ogp.me/ns#">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EdgeCOS 云存储｜CDN 直链分发与静态资源托管</title>
+  <meta name="description" content="EdgeCOS 提供云存储、CDN 直链分发和静态资源托管。上传文件即可生成外链，支持跨域访问，并提供清晰的存储与流量套餐。">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://www.edgecos.com/">
+  <link rel="icon" type="image/png" sizes="256x256" href="/favicon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="EdgeCOS">
+  <meta property="og:title" content="EdgeCOS 云存储｜CDN 直链分发与静态资源托管">
+  <meta property="og:description" content="上传文件即可生成外链，通过主流云厂商 CDN 分发，存储和流量额度清晰透明。">
+  <meta property="og:url" content="https://www.edgecos.com/">
+  <meta property="og:image" content="https://www.edgecos.com/favicon.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="256">
+  <meta property="og:image:height" content="256">
+  <meta property="og:image:alt" content="EdgeCOS Logo">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="EdgeCOS 云存储｜CDN 直链分发与静态资源托管">
+  <meta name="twitter:description" content="上传文件即可生成外链，通过主流云厂商 CDN 分发，存储和流量额度清晰透明。">
+  <meta name="twitter:image" content="https://www.edgecos.com/favicon.png">
+  <meta name="twitter:image:alt" content="EdgeCOS Logo">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://www.edgecos.com/#organization",
+          "name": "EdgeCOS",
+          "url": "https://www.edgecos.com/",
+          "logo": "https://www.edgecos.com/favicon.png"
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://www.edgecos.com/#website",
+          "name": "EdgeCOS",
+          "alternateName": "EdgeCOS 云存储",
+          "url": "https://www.edgecos.com/",
+          "inLanguage": "zh-CN",
+          "publisher": { "@id": "https://www.edgecos.com/#organization" }
+        }
+      ]
+    }
+  </script>
+  <link rel="stylesheet" href="/src/styles.css">
+</head>
+<body>
+
+<nav class="site-nav" id="siteNav" aria-label="主导航">
+  <div class="container nav-inner">
+    <a class="brand" href="#">
+      <img class="brand-logo" src="./assets/icon.png" width="26" height="26" alt="">
+      <span>EdgeCOS</span>
+    </a>
+
+    <div class="nav-links">
+      <a href="#features">产品优势</a>
+      <a href="#scenarios">使用场景</a>
+      <a href="#pricing">套餐与计费</a>
+      <a href="https://docs.edgecos.com/" target="_blank" rel="noopener">使用文档</a>
+    </div>
+
+    <div class="nav-actions">
+      <a class="btn btn-sm btn-ghost" href="https://user.edgecos.com/login">登录控制台</a>
+      <a class="btn btn-sm btn-outline" href="https://user.edgecos.com/register">免费注册</a>
+    </div>
+
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="mobileDrawer">
+      <i data-lucide="menu" aria-hidden="true"></i>
+    </button>
+  </div>
+</nav>
+
+<nav class="mobile-drawer" id="mobileDrawer" aria-label="移动端导航">
+  <div class="mobile-drawer-links">
+    <a href="#features">产品优势</a>
+    <a href="#scenarios">使用场景</a>
+    <a href="#pricing">套餐与计费</a>
+    <a href="https://docs.edgecos.com/" target="_blank" rel="noopener">使用文档</a>
+  </div>
+  <div class="mobile-drawer-actions">
+    <a class="btn btn-sm btn-outline" href="https://user.edgecos.com/login">登录控制台</a>
+    <a class="btn btn-sm btn-primary" href="https://user.edgecos.com/register">免费注册</a>
+  </div>
+</nav>
+
+<main>
+<header class="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <h1 class="hero-title">云存储与 CDN 直链分发服务</h1>
+      <p class="hero-desc">上传文件即可生成可用直链，通过主流云厂商 CDN 节点稳定分发，存储空间与流量额度清晰透明。</p>
+      <div class="hero-actions">
+        <a class="btn btn-md btn-primary" href="#pricing">查看套餐</a>
+        <a class="btn btn-md btn-outline" href="https://user.edgecos.com/register">免费注册</a>
+        <a class="btn btn-md btn-ghost" href="https://docs.edgecos.com/" target="_blank" rel="noopener">使用文档</a>
+        <a class="btn btn-md btn-ghost" href="https://qm.qq.com/q/vccFMVxNF8" target="_blank" rel="noopener">官方交流群</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="partners-section" aria-label="合作 CDN 服务商">
+  <div class="container partners-inner">
+    <p class="partners-label">融合主流云厂商 CDN 内容分发网络</p>
+    <div class="partners-grid" id="partnersGrid">
+      <div class="partner-item" data-brand="aliyun" title="阿里云">
+        <img src="./assets/brands/alibaba-cloud.svg" alt="阿里云">
+      </div>
+      <div class="partner-item" data-brand="tencent" title="腾讯云">
+        <img src="./assets/brands/tencent-cloud.svg" alt="腾讯云">
+      </div>
+      <div class="partner-item" data-brand="huawei" title="华为云">
+        <img src="./assets/brands/huawei.svg" alt="华为云">
+      </div>
+      <div class="partner-item" data-brand="baidu" title="百度智能云">
+        <img src="./assets/brands/baidu-ai-cloud.svg" alt="百度智能云">
+      </div>
+      <div class="partner-item" data-brand="kingsoft" title="金山云">
+        <img src="./assets/brands/kingsoft-cloud.svg" alt="金山云">
+      </div>
+      <div class="partner-item" data-brand="volcengine" title="火山引擎">
+        <img src="./assets/brands/volcengine.svg" alt="火山引擎">
+      </div>
+    </div>
+  </div>
+</section>
+
+  <section id="features" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">产品优势</h2>
+      </div>
+
+      <div class="card-grid">
+        <article class="card">
+          <div class="card-head">
+            <div class="card-icon" aria-hidden="true">
+              <i data-lucide="zap" aria-hidden="true"></i>
+            </div>
+            <h3>全国 CDN 加速</h3>
+          </div>
+          <p>接入多云厂商边缘节点，保障图片、静态资源与下载文件在各地区稳定访问。</p>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div class="card-icon" aria-hidden="true">
+              <i data-lucide="credit-card" aria-hidden="true"></i>
+            </div>
+            <h3>套餐计费透明</h3>
+          </div>
+          <p>明确标示存储空间与每月流量配额，支持按需叠加永久有效的流量扩容包。</p>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div class="card-icon" aria-hidden="true">
+              <i data-lucide="link" aria-hidden="true"></i>
+            </div>
+            <h3>稳定长期外链</h3>
+          </div>
+          <p>支持自定义域名与长期可访问的文件直链，降低迁移平台带来的外链失效风险。</p>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div class="card-icon" aria-hidden="true">
+              <i data-lucide="globe" aria-hidden="true"></i>
+            </div>
+            <h3>原生跨域 CORS</h3>
+          </div>
+          <p>公开静态资源支持浏览器直接跨域读取，无需额外配置反向代理服务。</p>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div class="card-icon" aria-hidden="true">
+              <i data-lucide="shield" aria-hidden="true"></i>
+            </div>
+            <h3>防刷与访问控制</h3>
+          </div>
+          <p>提供外链统计与安全管控入口，发现异常请求可随时暂停单条直链。</p>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div class="card-icon" aria-hidden="true">
+              <i data-lucide="code" aria-hidden="true"></i>
+            </div>
+            <h3>开发者接口</h3>
+          </div>
+          <p>提供控制台、标准化接口与接入文档，便于个人脚本和网站后台集成。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="scenarios" class="section section-subtle">
+    <div class="container">
+      <div class="section-header-row">
+        <h2 class="section-title">使用场景</h2>
+        <a class="btn btn-sm btn-outline" href="https://user.edgecos.com/register">立即注册</a>
+      </div>
+
+      <div class="card-grid">
+        <article class="card">
+          <div class="card-head">
+            <div class="card-icon" aria-hidden="true">
+              <i data-lucide="file-text" aria-hidden="true"></i>
+            </div>
+            <h3>博客站长</h3>
+          </div>
+          <p>集中托管文章配图、附件和主题资源，减少源站服务器带宽压力。</p>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div class="card-icon" aria-hidden="true">
+              <i data-lucide="image" aria-hidden="true"></i>
+            </div>
+            <h3>图床用户</h3>
+          </div>
+          <p>上传图片后直接获取外链，适用于技术社区、博客与 Markdown 文档。</p>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div class="card-icon" aria-hidden="true">
+              <i data-lucide="monitor" aria-hidden="true"></i>
+            </div>
+            <h3>独立开发者</h3>
+          </div>
+          <p>托管软件安装包、热更新补丁与演示素材，免去自建下载服务器的成本。</p>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div class="card-icon" aria-hidden="true">
+              <i data-lucide="package" aria-hidden="true"></i>
+            </div>
+            <h3>静态资源托管</h3>
+          </div>
+          <p>通过 CDN 外链加载 JS、CSS、字体与媒体文件，提升页面访问速度。</p>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div class="card-icon" aria-hidden="true">
+              <i data-lucide="download" aria-hidden="true"></i>
+            </div>
+            <h3>文件下载分发</h3>
+          </div>
+          <p>文档资料与素材压缩包通过直链直接下载，无需跳转网盘或安装客户端。</p>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div class="card-icon" aria-hidden="true">
+              <i data-lucide="external-link" aria-hidden="true"></i>
+            </div>
+            <h3>前端跨域资源</h3>
+          </div>
+          <p>配合 CORS 响应头托管静态数据与媒体资产，支持前端页面直接读取。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">套餐与计费</h2>
+      </div>
+
+      <div id="pricingPlansGrid" class="pricing-grid" aria-live="polite">
+        <div class="state-card">
+          <p>正在加载最新套餐信息...</p>
+        </div>
+      </div>
+
+      <div class="custom-banner">
+        <div>
+          <h3>需要更大容量或定制方案？</h3>
+          <p>如需更高存储配额、大流量 CDN 分发或定制策略，可直接联系我们。</p>
+        </div>
+        <a class="btn btn-sm btn-outline" href="mailto:i@qiqinb.com">联系商务定制</a>
+      </div>
+
+      <div class="traffic-section">
+        <div class="traffic-header">
+          <h3>CDN 流量扩容包</h3>
+          <p>套餐内流量不足时可按需叠加，扩容包永久有效。</p>
+        </div>
+
+        <div id="trafficPackagesGrid" class="traffic-grid" aria-live="polite">
+          <div class="state-card">
+            <p>正在加载流量扩容包价格...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="#">
+          <img class="brand-logo" src="./assets/icon.png" width="26" height="26" alt="">
+          <span>EdgeCOS</span>
+        </a>
+        <p class="footer-brand-desc">云存储与 CDN 分发服务</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>云存储服务</h4>
+        <ul>
+          <li><a href="#features">产品优势</a></li>
+          <li><a href="#scenarios">使用场景</a></li>
+          <li><a href="#pricing">套餐与计费</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>开发者支持</h4>
+        <ul>
+          <li><a href="https://docs.edgecos.com/" target="_blank" rel="noopener">使用文档</a></li>
+          <li><a href="https://user.edgecos.com/login" target="_blank" rel="noopener">登录控制台</a></li>
+          <li><a href="https://user.edgecos.com/register" target="_blank" rel="noopener">免费注册</a></li>
+          <li><a href="https://user.edgecos.com/traffic?section=buy" target="_blank" rel="noopener">流量扩容包</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>联系与交流</h4>
+        <ul>
+          <li><a href="https://qm.qq.com/q/vccFMVxNF8" target="_blank" rel="noopener">官方 QQ 群</a></li>
+          <li><a href="mailto:i@qiqinb.com">管理员邮箱</a></li>
+          <li><a href="mailto:i@qiqinb.com">商务定制</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 EdgeCOS. 保留所有权利。</span>
+      <div class="footer-filings">
+        <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">
+          蜀ICP备2025117706号-4
+        </a>
+        <a href="https://beian.mps.gov.cn/#/query/webSearch?police=川公网安备51010602003341号" target="_blank" rel="noopener noreferrer">
+          <img src="./assets/public-security.png" width="14" height="14" loading="lazy" alt="">
+          川公网安备51010602003341号
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="/src/main.ts"></script>
+
+</body>
+</html>

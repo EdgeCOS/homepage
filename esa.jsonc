@@ -1,0 +1,8 @@
+{
+  "name": "edgecos-homepage",
+  "installCommand": "npm ci",
+  "buildCommand": "npm run build",
+  "assets": {
+    "directory": "./dist"
+  }
+}
