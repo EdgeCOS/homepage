@@ -2,30 +2,9 @@ import {
   Check, Code, CreditCard, Download, ExternalLink, FileText, Globe, Image,
   Link, Menu, Monitor, Package, Shield, X, Zap, createIcons,
 } from 'lucide';
+import { listPublicPlans, type Plan } from './plans';
 
-const PLAN_API_URL = 'https://user.edgecos.com/api/plans';
 const CONTACT_EMAIL = 'i@qiqinb.com';
-
-type PlanAmount = number | string | null | undefined;
-
-interface Plan {
-  id: number;
-  name: string;
-  level?: number;
-  price: number | string;
-  duration: number | string;
-  originalPrice?: PlanAmount;
-  quota?: PlanAmount;
-  trafficQuota?: PlanAmount;
-  directFolderLimit?: PlanAmount;
-  displayQuota?: string;
-  displayTrafficQuota?: string;
-  discount?: string;
-  isFree?: boolean;
-  isTrafficPackage?: boolean;
-  contactOnly?: boolean;
-  contactEmail?: string;
-}
 
 const siteNav = document.getElementById('siteNav')!;
 const navToggle = document.querySelector<HTMLButtonElement>('#navToggle')!;
@@ -73,8 +52,8 @@ async function startMonitoring() {
   }
 }
 
-function formatBytes(bytes: PlanAmount, withPerMonth = false) {
-  const value = Number(bytes || 0);
+function formatBytes(bytes: string, withPerMonth = false) {
+  const value = Number(bytes);
   const units = [
     { label: 'PB', size: 1024 ** 5 },
     { label: 'TB', size: 1024 ** 4 },
@@ -86,17 +65,14 @@ function formatBytes(bytes: PlanAmount, withPerMonth = false) {
   return withPerMonth ? `${text}/月` : text;
 }
 
-function formatPrice(price: PlanAmount) {
-  const value = Number(price || 0);
-  return Number.isInteger(value)
-    ? String(value)
-    : value.toFixed(2).replace(/0$/, '').replace(/\.0$/, '');
+function formatPrice(fen: number) {
+  return String(fen / 100);
 }
 
-function formatUnitCost(price: PlanAmount, bytes: PlanAmount) {
-  const gb = Number(bytes || 0) / (1024 ** 3);
-  if (!gb || !Number.isFinite(Number(price))) return '';
-  const perGb = Number(price) / gb;
+function formatUnitCost(priceFen: number, bytes: string) {
+  const gb = Number(bytes) / (1024 ** 3);
+  if (!gb) return '';
+  const perGb = priceFen / 100 / gb;
   if (perGb < 0.01) return `约 ¥${(perGb * 1024).toFixed(1)} / TB`;
   return `约 ¥${perGb.toFixed(3).replace(/0+$/, '').replace(/\.$/, '')} / GB`;
 }
@@ -118,15 +94,14 @@ function renderPlanFeature(label: string, available: boolean, value = available 
 }
 
 function renderPlanCard(plan: Plan) {
-  const isPopular = plan.name === '专业版';
-  const isFree = typeof plan.isFree === 'boolean' ? plan.isFree : Number(plan.price) === 0 && Number(plan.duration) === 0;
-  const isContact = Boolean(plan.contactOnly);
+  const isPopular = plan.Name === '专业版';
+  const isFree = plan.IsFree ?? (plan.PriceFen === 0 && plan.DurationMonths === 0);
+  const isContact = plan.ContactOnly;
   const periodText = isFree ? '/ 永久' : '/ 月';
-  const folderLimit = Number(plan.directFolderLimit || 0);
-  const hasFolderField = Object.hasOwn(plan, 'directFolderLimit');
+  const folderLimit = plan.DirectFolderLimit ?? 0;
   const folderText = folderLimit > 0 ? `${folderLimit} 个` : '不支持';
   const ctaHref = isContact
-    ? `mailto:${escapeHtml(plan.contactEmail || CONTACT_EMAIL)}`
+    ? `mailto:${escapeHtml(plan.ContactEmail || CONTACT_EMAIL)}`
     : 'https://user.edgecos.com/plan#plans';
   const ctaText = isContact ? '联系开通' : (isFree ? '免费领取' : '立即购买');
   const ctaClass = isPopular ? 'btn btn-sm btn-primary plan-cta' : 'btn btn-sm btn-outline plan-cta';
@@ -134,26 +109,26 @@ function renderPlanCard(plan: Plan) {
   return `
     <article class="plan-card${isPopular ? ' is-popular' : ''}">
       <div class="plan-top">
-        <h3 class="plan-name">${escapeHtml(plan.name)}</h3>
+        <h3 class="plan-name">${escapeHtml(plan.Name)}</h3>
         ${isPopular ? '<span class="badge badge-solid">推荐</span>' : ''}
       </div>
       <div class="plan-price num">
-        <span class="plan-price-amount">¥${formatPrice(plan.price)}</span>
+        <span class="plan-price-amount">¥${formatPrice(plan.PriceFen)}</span>
         <span class="plan-price-period">${periodText}</span>
       </div>
       <div class="plan-quotas">
         <div class="plan-quota-box">
           <div class="plan-quota-label">存储空间</div>
-          <div class="plan-quota-val num">${escapeHtml(plan.displayQuota || formatBytes(plan.quota))}</div>
+          <div class="plan-quota-val num">${formatBytes(plan.StorageQuotaBytes)}</div>
         </div>
         <div class="plan-quota-box">
           <div class="plan-quota-label">月度流量</div>
-          <div class="plan-quota-val num">${escapeHtml(plan.displayTrafficQuota || formatBytes(plan.trafficQuota, true))}</div>
+          <div class="plan-quota-val num">${formatBytes(plan.TrafficQuotaBytes, true)}</div>
         </div>
       </div>
       <ul class="plan-list">
         ${renderPlanFeature('CDN 分发', true, '不限速')}
-        ${hasFolderField ? renderPlanFeature('目录直链配额', folderLimit > 0, folderText) : ''}
+        ${plan.DirectFolderLimit !== undefined ? renderPlanFeature('目录直链配额', folderLimit > 0, folderText) : ''}
         ${renderPlanFeature('OpenAPI', true)}
         ${renderPlanFeature('WebDAV', !isFree)}
         ${renderPlanFeature('S3 兼容', !isFree)}
@@ -164,24 +139,24 @@ function renderPlanCard(plan: Plan) {
 }
 
 function renderTrafficCard(plan: Plan) {
-  const canBuyOnline = !plan.contactOnly && Number(plan.trafficQuota || 0) <= 10 * 1024 ** 4;
-  const rawDiscount = (plan.discount || '').replace(/\s+/g, '');
+  const canBuyOnline = !plan.ContactOnly && BigInt(plan.TrafficQuotaBytes) <= 10n * 1024n ** 4n;
+  const rawDiscount = (plan.Discount || '').replace(/\s+/g, '');
   const isDiscounted = Boolean(rawDiscount) && rawDiscount !== '无优惠' && rawDiscount !== '标准价';
-  const hasOrig = Number(plan.originalPrice) > Number(plan.price);
-  const unitText = formatUnitCost(plan.price, plan.trafficQuota);
+  const original = plan.OriginalPriceFen;
+  const unitText = formatUnitCost(plan.PriceFen, plan.TrafficQuotaBytes);
   const href = canBuyOnline
     ? 'https://user.edgecos.com/traffic?section=buy'
-    : `mailto:${escapeHtml(plan.contactEmail || CONTACT_EMAIL)}`;
+    : `mailto:${escapeHtml(plan.ContactEmail || CONTACT_EMAIL)}`;
 
   return `
     <article class="traffic-card">
       <div class="traffic-card-top">
-        <div class="traffic-cap num">${formatBytes(plan.trafficQuota)}</div>
+        <div class="traffic-cap num">${formatBytes(plan.TrafficQuotaBytes)}</div>
         <span class="traffic-tag${isDiscounted ? ' is-accent' : ''}">${isDiscounted ? escapeHtml(rawDiscount) : '标准价'}</span>
       </div>
       <div class="traffic-price-row num">
-        <span class="traffic-price">¥${formatPrice(plan.price)}</span>
-        ${hasOrig ? `<span class="traffic-orig">¥${formatPrice(plan.originalPrice)}</span>` : ''}
+        <span class="traffic-price">¥${formatPrice(plan.PriceFen)}</span>
+        ${original != null && original > plan.PriceFen ? `<span class="traffic-orig">¥${formatPrice(original)}</span>` : ''}
       </div>
       <div class="traffic-meta num">${unitText ? `${unitText}，永久有效` : '永久有效'}</div>
       <a class="btn btn-xs btn-outline" href="${href}" target="_blank" rel="noopener noreferrer">${canBuyOnline ? '立即加购' : '联系购买'}</a>
@@ -197,18 +172,14 @@ async function loadPricingPlans() {
   document.querySelectorAll<HTMLButtonElement>('[data-retry-plans]').forEach((button) => { button.disabled = true; });
 
   try {
-    const response = await fetch(PLAN_API_URL, { credentials: 'omit' });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const plans: Plan[] = await response.json();
+    const plans = await listPublicPlans();
     const regularPlans = plans
-      .filter(plan => !plan.isTrafficPackage)
-      .sort((a, b) => Number(a.level || 0) - Number(b.level || 0));
-    const trafficPackages = plans
-      .filter(plan => plan.isTrafficPackage)
-      .sort((a, b) => Number(a.id || 0) - Number(b.id || 0));
+      .filter(plan => !plan.IsTrafficPackage)
+      .sort((a, b) => (a.Level ?? 0) - (b.Level ?? 0));
+    const trafficPackages = plans.filter(plan => plan.IsTrafficPackage);
 
-    plansGrid.innerHTML = regularPlans.map(renderPlanCard).join('');
-    trafficGrid.innerHTML = trafficPackages.map(renderTrafficCard).join('');
+    plansGrid.innerHTML = regularPlans.map(renderPlanCard).join('') || '<div class="state-card">暂无可用套餐</div>';
+    trafficGrid.innerHTML = trafficPackages.map(renderTrafficCard).join('') || '<div class="state-card">暂无可用流量包</div>';
     createIcons({ icons: { Check, X }, root: plansGrid });
   } catch (error) {
     const retryHtml = `
